@@ -20,6 +20,7 @@ using (SqlConnection cn = new SqlConnection(_connectionString))
     cn.Close();
 }
 ```
+
 Generated SQL
 ```
 SELECT 
@@ -34,6 +35,11 @@ WHERE ([Person].[Active] = @Activep0)
 
 ### Compound Predicate (Predicate Group)
 
+Compound predicates are achieved through the use of predicate groups. For each predicate group, you must choose an operator (AND/OR).  Each predicate that is added to the group will be joined with the specified operator.
+
+Multiple predicate groups can be joined together since each predicate group implements IPredicate.
+
+In the example below, we create a predicate group with an _AND_ operator:
 Code
 ```
 using (SqlConnection cn = new SqlConnection(_connectionString))
@@ -46,6 +52,7 @@ using (SqlConnection cn = new SqlConnection(_connectionString))
     cn.Close();
 }
 ```
+
 Generated SQL
 ```
 SELECT 
