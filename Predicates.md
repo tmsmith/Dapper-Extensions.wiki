@@ -8,8 +8,6 @@ public class Person
     public string LastName { get; set; }
 }
 ```
-
-
 ### Simple Eq Operation
 
 Code
@@ -21,27 +19,6 @@ using (SqlConnection cn = new SqlConnection(_connectionString))
     IEnumerable<Person> list = cn.GetList<Person>(predicate);
     cn.Close();
 }
-```
-
-### Compound Predicate (Predicate Group)
-
-Code
-```
-            using (SqlConnection cn = new SqlConnection(_connectionString))
-            {
-               cn.Open();
-                var predicateGroup = new PredicateGroup();
-                predicateGroup.Operator = GroupOperator.And;
-                predicateGroup.Predicates = new List<IPredicate>();
-
-                var activePredicate = Predicates.Field<Person>(f => f.Active, Operator.Eq, true);
-                var lastNamePredicate = Predicates.Field<Person>(f => f.LastName, Operator.Like, "Br%");
-
-                predicateGroup.Predicates.Add(activePredicate);
-                predicateGroup.Predicates.Add(lastNamePredicate);
-                IEnumerable<Person> list = cn.GetList<Person>(predicateGroup);
-                cn.Close();
-            }
 ```
 Generated SQL
 ```
@@ -55,6 +32,20 @@ FROM [Person]
 WHERE ([Person].[Active] = @Activep0)
 ```
 
+### Compound Predicate (Predicate Group)
+
+Code
+```
+using (SqlConnection cn = new SqlConnection(_connectionString))
+{
+    // cn.Open();
+    var predicateGroup = new PredicateGroup { Operator = GroupOperator.And, Predicates = new List<IPredicate>() };
+    predicateGroup.Predicates.Add(Predicates.Field<Person>(f => f.Active, Operator.Eq, true));
+    predicateGroup.Predicates.Add(Predicates.Field<Person>(f => f.LastName, Operator.Like, "Br%"));
+    IEnumerable<Person> list = cn.GetList<Person>(predicateGroup);
+    // cn.Close();
+}
+```
 Generated SQL
 ```
 SELECT 
