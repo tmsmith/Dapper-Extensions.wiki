@@ -38,12 +38,12 @@ Code
 ```
 using (SqlConnection cn = new SqlConnection(_connectionString))
 {
-    // cn.Open();
-    var predicateGroup = new PredicateGroup { Operator = GroupOperator.And, Predicates = new List<IPredicate>() };
-    predicateGroup.Predicates.Add(Predicates.Field<Person>(f => f.Active, Operator.Eq, true));
-    predicateGroup.Predicates.Add(Predicates.Field<Person>(f => f.LastName, Operator.Like, "Br%"));
-    IEnumerable<Person> list = cn.GetList<Person>(predicateGroup);
-    // cn.Close();
+    cn.Open();
+    var pg = new PredicateGroup { Operator = GroupOperator.And, Predicates = new List<IPredicate>() };
+    pg.Predicates.Add(Predicates.Field<Person>(f => f.Active, Operator.Eq, true));
+    pg.Predicates.Add(Predicates.Field<Person>(f => f.LastName, Operator.Like, "Br%"));
+    IEnumerable<Person> list = cn.GetList<Person>(pg);
+    cn.Close();
 }
 ```
 Generated SQL
