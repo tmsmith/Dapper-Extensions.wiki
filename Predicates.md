@@ -6,9 +6,14 @@ public class Person
     public int Id { get; set; }
     public string FirstName { get; set; }
     public string LastName { get; set; }
+    public bool Active { get; set; }
+    public DateTime DateCreated { get; set; }
 }
 ```
-### Simple Eq Operation
+### Simple FieldPredicate Operation
+To create a simple predicate, just create a FieldPredicate and pass it to the query operation. FieldPredicate expects a generic type which allows for strong typing. 
+
+In the example below, we are returning all Persons where the Active value is equal to true.
 
 Code
 ```
