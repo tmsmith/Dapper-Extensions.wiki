@@ -10,7 +10,7 @@ public class Person
 ```
 
 
-**GetList Operation**
+**Simple Eq Operation**
 ```
 using (SqlConnection cn = new SqlConnection(_connectionString))
 {
