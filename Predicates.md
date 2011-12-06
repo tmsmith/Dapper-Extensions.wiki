@@ -40,6 +40,7 @@ Compound predicates are achieved through the use of predicate groups. For each p
 Multiple predicate groups can be joined together since each predicate group implements IPredicate.
 
 In the example below, we create a predicate group with an _AND_ operator:
+
 Code
 ```
 using (SqlConnection cn = new SqlConnection(_connectionString))
