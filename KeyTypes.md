@@ -1,4 +1,6 @@
-The KeyType enum allows Dapper Extensions to know how to populate the primary key for your POCOs.  The following KeyTypes are available:
+The KeyType enum allows Dapper Extensions to know how to populate the primary key for your POCOs. When your POCOs are scanned by Dapper Extensions, a type map is created and cached.  This type map is used to generate the appropriate SQL in subsequent calls.  For example, In order to call, Get, Dapper Extensions must first know what property on the POCO is the identity.
+
+The following KeyTypes are available:
 
 ```
 public enum KeyType
