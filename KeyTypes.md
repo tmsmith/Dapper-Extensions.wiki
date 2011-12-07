@@ -1,0 +1,1 @@
+A KeyType allows Dapper Extensions to know how to populate the primary key for your POCOs.
