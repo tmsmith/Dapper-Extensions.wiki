@@ -1,0 +1,1 @@
+Out of the box, Dapper Extensions has a default ClassMapper that handles the population of POCOs.  You can easily change the behavior of Dapper Extensions, by supplying your own implementation of ClassMapper.
