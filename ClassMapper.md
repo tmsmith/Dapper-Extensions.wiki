@@ -2,6 +2,8 @@ Out of the box, Dapper Extensions has a default ClassMapper (AutoClassMapper) th
 
 ### AutoClassMapper Assumptions
 The default AutoClassMapper makes certain assumptions about your database schema and POCOs.
+
+* AutoClassMapper assumes that your table names are singular (Ex: Car table name and Car POCO name).
 * Each POCO has at least one property named Id or ends with Id.
 * If multiple properties end with Id, Dapper Extensions will use the first Id property as the primary key.
 * If the Id property is determined to be an Integer, the KeyType will be set to Identity.
