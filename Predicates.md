@@ -90,7 +90,7 @@ using (SqlConnection cn = new SqlConnection(_connectionString))
     pga.Predicates.Add(Predicates.Field<Person>(f => f.LastName, Operator.Like, "Br%"));
     pgMain.Predicates.Add(pga);
 
-    var pgb = new PredicateGroup { Operator = GroupOperator.Or, Predicates = new List<IPredicate>() };
+    var pgb = new PredicateGroup { Operator = GroupOperator.And, Predicates = new List<IPredicate>() };
     pgb.Predicates.Add(Predicates.Field<Person>(f => f.Active, Operator.Eq, false));
     pgb.Predicates.Add(Predicates.Field<Person>(f => f.FirstName, Operator.Like, "Pa%", true /* NOT */ ));
     pgMain.Predicates.Add(pgb);
@@ -111,5 +111,5 @@ SELECT
 FROM [Person] 
 WHERE 
    ((([Person].[Active] = @Activep0) AND ([Person].[LastName] LIKE @LastNamep1)) 
-   OR (([Person].[Active] = @Activep2) OR ([Person].[FirstName] NOT LIKE @FirstNamep3)))
+   OR (([Person].[Active] = @Activep2) AND ([Person].[FirstName] NOT LIKE @FirstNamep3)))
 ```
