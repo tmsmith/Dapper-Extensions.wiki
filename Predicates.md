@@ -15,7 +15,7 @@ To create a simple predicate, just create a FieldPredicate and pass it to the qu
 
 In the example below, we are returning all Persons where the Active value is equal to true.
 
-Code
+_Code_
 ```
 using (SqlConnection cn = new SqlConnection(_connectionString))
 {
@@ -26,7 +26,7 @@ using (SqlConnection cn = new SqlConnection(_connectionString))
 }
 ```
 
-Generated SQL
+_Generated SQL_
 ```
 SELECT 
    [Person].[Id]
@@ -46,7 +46,7 @@ Multiple predicate groups can be joined together since each predicate group impl
 
 In the example below, we create a predicate group with an _AND_ operator:
 
-Code
+_Code_
 ```
 using (SqlConnection cn = new SqlConnection(_connectionString))
 {
@@ -59,7 +59,7 @@ using (SqlConnection cn = new SqlConnection(_connectionString))
 }
 ```
 
-Generated SQL
+_Generated SQL_
 ```
 SELECT 
    [Person].[Id]
@@ -78,7 +78,7 @@ Since each predicate groups implement IPredicate, you can chain them together to
 
 In the example below, we create two predicate groups and then join them together with a third predicate group:
 
-Code
+_Code_
 ```
 using (SqlConnection cn = new SqlConnection(_connectionString))
 {
@@ -100,7 +100,7 @@ using (SqlConnection cn = new SqlConnection(_connectionString))
 }
 ```
 
-Generated SQL
+_Generated SQL_
 ```
 SELECT 
    [Person].[Id]
