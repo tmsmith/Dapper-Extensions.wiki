@@ -111,5 +111,5 @@ SELECT
 FROM [Person] 
 WHERE 
    ((([Person].[Active] = @Activep0) AND ([Person].[LastName] LIKE @LastNamep1)) 
-OR (([Person].[Active] = @Activep2) OR ([Person].[FirstName] LIKE @FirstNamep3)))
+   OR (([Person].[Active] = @Activep2) OR ([Person].[FirstName] LIKE @FirstNamep3)))
 ```
