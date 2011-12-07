@@ -71,3 +71,45 @@ FROM [Person]
 WHERE (([Person].[Active] = @Activep0) 
       AND ([Person].[LastName] LIKE @LastNamep1))
 ```
+
+### Multiple Compound Predicates (Predicate Group)
+
+Since each predicate groups implement IPredicate, you can chain them together to create complex compound predicates.
+
+In the example below, we create two predicate groups and then join them together with a third predicate group:
+
+Code
+```
+using (SqlConnection cn = new SqlConnection(_connectionString))
+{
+    cn.Open();
+    var pgMain = new PredicateGroup { Operator = GroupOperator.Or, Predicates = new List<IPredicate>() };
+
+    var pga = new PredicateGroup { Operator = GroupOperator.And, Predicates = new List<IPredicate>() };
+    pga.Predicates.Add(Predicates.Field<Person>(f => f.Active, Operator.Eq, true));
+    pga.Predicates.Add(Predicates.Field<Person>(f => f.LastName, Operator.Like, "Br%"));
+    pgMain.Predicates.Add(pga);
+
+    var pgb = new PredicateGroup { Operator = GroupOperator.Or, Predicates = new List<IPredicate>() };
+    pgb.Predicates.Add(Predicates.Field<Person>(f => f.Active, Operator.Eq, false));
+    pgb.Predicates.Add(Predicates.Field<Person>(f => f.FirstName, Operator.Like, "Pa%"));
+    pgMain.Predicates.Add(pgb);
+
+    IEnumerable<Person> list = cn.GetList<Person>(pgMain);
+    cn.Close();
+}
+```
+
+Generated SQL
+```
+SELECT 
+   [Person].[Id]
+ , [Person].[FirstName]
+ , [Person].[LastName]
+ , [Person].[Active]
+ , [Person].[DateCreated] 
+FROM [Person] 
+WHERE 
+   ((([Person].[Active] = @Activep0) AND ([Person].[LastName] LIKE @LastNamep1)) 
+OR (([Person].[Active] = @Activep2) OR ([Person].[FirstName] LIKE @FirstNamep3)))
+```
