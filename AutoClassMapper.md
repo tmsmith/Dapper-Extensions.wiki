@@ -20,3 +20,8 @@ The AutoClassMapper assumes that your database table names are singular (Ex: Car
 ```
 DapperExtensions.DapperExtensions.DefaultMapper = typeof(PlurizedAutoClassMapper<>);
 ```
+
+### Customized AutoClassMapper
+TODO
+
+
