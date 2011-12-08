@@ -15,7 +15,7 @@ The default AutoClassMapper makes certain assumptions about your database schema
 * If the id property is anything other than an Integer our Guid, the [KeyType](https://github.com/tmsmith/Dapper-Extensions/wiki/KeyTypes) will be set to Assigned.
 
 ### PluralizedAutoClassMapper
-The AutoClassMapper assumes that your database table names are singular (Ex: Car table instead of Cars). Since it is such a common request, we have included a ClassMapper (PluralizedAutoClassMapper) that will pluralize any references to table names.  To configure Dapper Extensions with the PluralizedAutoClassMapper, simply include the following code at startup:
+The AutoClassMapper assumes that your database table names are singular (Ex: Car table instead of Cars). Since it is such a common request, we have included a ClassMapper (PluralizedAutoClassMapper) that will attempt to pluralize any references to table names. To configure Dapper Extensions with the PluralizedAutoClassMapper, simply include the following code at startup:
 
 ```
 DapperExtensions.DapperExtensions.DefaultMapper = typeof(PlurizedAutoClassMapper<>);
