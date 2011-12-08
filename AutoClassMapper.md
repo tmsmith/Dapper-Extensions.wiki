@@ -21,7 +21,28 @@ The AutoClassMapper assumes that your database table names are singular (Ex: Car
 DapperExtensions.DapperExtensions.DefaultMapper = typeof(PlurizedAutoClassMapper<>);
 ```
 
-### Customized AutoClassMapper
-TODO
+### Customized PluralizedAutoClassMapper
+Since the English language has so many rules for pluralization, the PluralizedAutoClassMapper will not provide you with the correct pluralization for every possible scenario.  Also, there may be some situations where your database table names do not follow the same pluralization rules as Dapper Extensions. In these situations, you can easily override the defaults and inject your own rules.
+
+In the example below, a CustomPluralizedMapper is created that maps Person to a Persons table.  Without the override, the PluralizedAutoClassMapper would map Person to a People table:
+
+```
+public class CustomPluralizedMapper<T> : PluralizedAutoClassMapper<T> where T : class 
+{
+    protected override string GetTableName(string tableName)
+    {
+        if(tableName.Equals("Person", StringComparison.CurrentCultureIgnoreCase))
+        {
+            return "Persons";
+        }
+
+        return base.GetTableName(tableName);
+    }
+}
+```
+
+```
+DapperExtensions.DapperExtensions.DefaultMapper = typeof(CustomPluralizedMapper<>);
+```
 
 
