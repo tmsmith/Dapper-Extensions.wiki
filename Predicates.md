@@ -35,7 +35,7 @@ SELECT
  , [Person].[Active]
  , [Person].[DateCreated] 
 FROM [Person]
-WHERE ([Person].[Active] = @Activep0)
+WHERE ([Person].[Active] = @Active_0)
 ```
 
 **IN Clause**
@@ -71,8 +71,8 @@ SELECT
  , [Person].[Active]
  , [Person].[DateCreated] 
 FROM [Person] 
-WHERE (([Person].[Active] = @Activep0) 
-      AND ([Person].[LastName] LIKE @LastNamep1))
+WHERE (([Person].[Active] = @Active_0) 
+      AND ([Person].[LastName] LIKE @LastName_1))
 ```
 
 ### Multiple Compound Predicates (Predicate Group)
@@ -113,8 +113,8 @@ SELECT
  , [Person].[DateCreated] 
 FROM [Person] 
 WHERE 
-   ((([Person].[Active] = @Activep0) AND ([Person].[LastName] LIKE @LastNamep1)) 
-   OR (([Person].[Active] = @Activep2) AND ([Person].[FirstName] NOT LIKE @FirstNamep3)))
+   ((([Person].[Active] = @Active_0) AND ([Person].[LastName] LIKE @LastName_1)) 
+   OR (([Person].[Active] = @Active_2) AND ([Person].[FirstName] NOT LIKE @FirstName_3)))
 ```
 
 ### PropertyPredicate
