@@ -118,6 +118,7 @@ WHERE
 ```
 
 ### PropertyPredicate
-
+TODO
 
 ### ExistsPredicate
+TODO
