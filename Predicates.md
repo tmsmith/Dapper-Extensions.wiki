@@ -113,3 +113,8 @@ WHERE
    ((([Person].[Active] = @Activep0) AND ([Person].[LastName] LIKE @LastNamep1)) 
    OR (([Person].[Active] = @Activep2) AND ([Person].[FirstName] NOT LIKE @FirstNamep3)))
 ```
+
+### PropertyPredicate
+
+
+### ExistsPredicate
