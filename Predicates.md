@@ -38,6 +38,9 @@ FROM [Person]
 WHERE ([Person].[Active] = @Activep0)
 ```
 
+**IN Clause**
+TODO: Demonstrate that you can pass an IEnumerable as the value to acheive WHERE x IN ('a','b') functionality
+
 ### Compound Predicate (Predicate Group)
 
 Compound predicates are achieved through the use of predicate groups. For each predicate group, you must choose an operator (AND/OR).  Each predicate that is added to the group will be joined with the specified operator.
