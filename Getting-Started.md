@@ -15,7 +15,7 @@ PM> Install-Package DapperExtensions
 
 **Manual Installation**
 
-Alternatively, you can clone the repository and execute the CombineFiles.ps1 script.  This script will combine all of the appropriate files and then generate an output file.  Simply include the output file in your project.  
+Alternatively, you can clone the repository and execute the CombineFiles.ps1 script.  This script will combine all of the appropriate files and then generate an output file.  Simply include the output file in your project. The following script illustrates how to manually install Dapper Extensions:
 
 ```
 Windows PowerShell
