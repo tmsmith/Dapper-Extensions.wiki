@@ -1,1 +1,3 @@
-The following guide will walk you through using Dapper Extensions with Dapper.
+The following guide will walk you through getting started with Dapper Extensions with Dapper.
+
+### Installation
