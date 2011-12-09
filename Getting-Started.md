@@ -29,6 +29,11 @@ Extracting usings from DapperExtensions\Predicates.cs
 Extracting usings from DapperExtensions\PropertyMap.cs
 Extracting usings from DapperExtensions\ReflectionHelper.cs
 PS C:\data\Dapper-Extensions> cp .\nuget\DapperExtensions.cs.pp DapperExtensions.cs
+PS C:\data\Dapper-Extensions> Get-ChildItem DapperExtensions.cs | Foreach-Object { 
+   (Get-Content $_) | ForEach-Object {
+     $_.Replace('$rootnamespace$.','') 
+   } | Set-Content -path $_ 
+}
 ```
 
 You will also need to include the latest version of [Dapper](https://github.com/SamSaffron/dapper-dot-net) in your project.
