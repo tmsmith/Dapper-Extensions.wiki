@@ -29,14 +29,14 @@ In the example below, a CustomPluralizedMapper is created that maps Person to a 
 ```
 public class CustomPluralizedMapper<T> : PluralizedAutoClassMapper<T> where T : class 
 {
-    protected override string GetTableName(string tableName)
+    protected override void Table(string tableName)
     {
         if(tableName.Equals("Person", StringComparison.CurrentCultureIgnoreCase))
         {
-            return "Persons";
+            TableName = "Persons";
         }
 
-        return base.GetTableName(tableName);
+        base.Table(tableName);
     }
 }
 ```
