@@ -124,5 +124,5 @@ TODO
 ```
 var subPred = Predicates.Field<User>(u => u.Email, Operator.Eq, "someone@somewhere.com");
 var existsPred = Predicates.Exists<User>(subPred);
-var existingUser = cn.GetList<User>(exists, null, tran).FirstOrDefault();
+var existingUser = cn.GetList<User>(existsPred , null, tran).FirstOrDefault();
 ```
