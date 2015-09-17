@@ -21,15 +21,20 @@ public class MyModelMapper : AutoClassMapper<MyModel>
 {
     public MyModelMapper()
     {
-        Schema("not_dbo_schema"); //use a custom schema
-        Map(x => x.ThePrimaryKey).Key(KeyType.Assigned); //have a custom primary key
-        Map(x=> x.Foo).Column("Bar"); //Use a different name property from database column
-        Map(x=> x.SecretDataMan).Ignore(); //Ignore this property entirely
+        //use a custom schema
+        Schema("not_dbo_schema"); 
+
+        //have a custom primary key
+        Map(x => x.ThePrimaryKey).Key(KeyType.Assigned);
+
+        //Use a different name property from database column
+        Map(x=> x.Foo).Column("Bar");
+
+        //Ignore this property entirely
+        Map(x=> x.SecretDataMan).Ignore();
     }
 }
 ```
-
-Use a custom schema
 ### PluralizedAutoClassMapper
 The AutoClassMapper assumes that your database table names are singular (Ex: Car table instead of Cars). Since it is such a common request, we have included a ClassMapper (PluralizedAutoClassMapper) that will attempt to pluralize any references to table names. To configure Dapper Extensions with the PluralizedAutoClassMapper, simply include the following code at startup:
 
