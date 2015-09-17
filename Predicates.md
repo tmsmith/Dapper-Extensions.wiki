@@ -1,6 +1,6 @@
 The predicate system in Dapper Extensions is very simple to use.  In the examples below we will use the following model:
 
-```
+```C#
 public class Person
 {
     public int Id { get; set; }
@@ -16,7 +16,7 @@ To create a simple predicate, just create a FieldPredicate and pass it to the qu
 In the example below, we are returning all Persons where the Active value is equal to true.
 
 _Code_
-```
+```C#
 using (SqlConnection cn = new SqlConnection(_connectionString))
 {
     cn.Open();
@@ -27,7 +27,7 @@ using (SqlConnection cn = new SqlConnection(_connectionString))
 ```
 
 _Generated SQL_
-```
+```SQL
 SELECT 
    [Person].[Id]
  , [Person].[FirstName]
@@ -50,7 +50,7 @@ Multiple predicate groups can be joined together since each predicate group impl
 In the example below, we create a predicate group with an _AND_ operator:
 
 _Code_
-```
+```C#
 using (SqlConnection cn = new SqlConnection(_connectionString))
 {
     cn.Open();
@@ -63,7 +63,7 @@ using (SqlConnection cn = new SqlConnection(_connectionString))
 ```
 
 _Generated SQL_
-```
+```SQL
 SELECT 
    [Person].[Id]
  , [Person].[FirstName]
@@ -82,7 +82,7 @@ Since each predicate groups implement IPredicate, you can chain them together to
 In the example below, we create two predicate groups and then join them together with a third predicate group:
 
 _Code_
-```
+```C#
 using (SqlConnection cn = new SqlConnection(_connectionString))
 {
     cn.Open();
@@ -104,7 +104,7 @@ using (SqlConnection cn = new SqlConnection(_connectionString))
 ```
 
 _Generated SQL_
-```
+```SQL
 SELECT 
    [Person].[Id]
  , [Person].[FirstName]
@@ -121,7 +121,7 @@ WHERE
 TODO
 
 ### Exists Predicate
-```
+```C#
 var subPred = Predicates.Field<User>(u => u.Email, Operator.Eq, "someone@somewhere.com");
 var existsPred = Predicates.Exists<User>(subPred);
 var existingUser = cn.GetList<User>(existsPred , null, tran).FirstOrDefault();
