@@ -1,7 +1,7 @@
-Using the built in AutoClassMapper, you can customize the mapping for a specific entity. The following is an example
+Using the built in ClassMapper, you can customize the mapping for a specific entity. The following is an example
 
 ```C#
-public class MyModelMapper : AutoClassMapper<MyModel>
+public class MyModelMapper : ClassMapper<MyModel>
 {
     public MyModelMapper()
     {
@@ -16,6 +16,9 @@ public class MyModelMapper : AutoClassMapper<MyModel>
 
         //Ignore this property entirely
         Map(x=> x.SecretDataMan).Ignore();
+
+        //optional, map all other columns
+        AutoMap();
     }
 }
 ```
