@@ -14,27 +14,9 @@ The default AutoClassMapper makes certain assumptions about your database schema
 * If the Id property is determined to be a Guid, the [KeyType](https://github.com/tmsmith/Dapper-Extensions/wiki/KeyTypes) will be set to Guid.
 * If the id property is anything other than an Integer our Guid, the [KeyType](https://github.com/tmsmith/Dapper-Extensions/wiki/KeyTypes) will be set to Assigned.
 
-Some things you can use with the built in AutoClassMapper to support custom scenarios:
+You can override these conventions in a per entity scenario with [a customized mapping](https://github.com/tmsmith/Dapper-Extensions/wiki/Customized-mapping-for-a-class).
 
-```C#
-public class MyModelMapper : AutoClassMapper<MyModel>
-{
-    public MyModelMapper()
-    {
-        //use a custom schema
-        Schema("not_dbo_schema"); 
 
-        //have a custom primary key
-        Map(x => x.ThePrimaryKey).Key(KeyType.Assigned);
-
-        //Use a different name property from database column
-        Map(x=> x.Foo).Column("Bar");
-
-        //Ignore this property entirely
-        Map(x=> x.SecretDataMan).Ignore();
-    }
-}
-```
 ### PluralizedAutoClassMapper
 The AutoClassMapper assumes that your database table names are singular (Ex: Car table instead of Cars). Since it is such a common request, we have included a ClassMapper (PluralizedAutoClassMapper) that will attempt to pluralize any references to table names. To configure Dapper Extensions with the PluralizedAutoClassMapper, simply include the following code at startup:
 
