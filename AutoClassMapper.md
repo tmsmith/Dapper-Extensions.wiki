@@ -32,7 +32,7 @@ In the example below, a CustomPluralizedMapper is created that maps Person to a 
 ```C#
 public class CustomPluralizedMapper<T> : PluralizedAutoClassMapper<T> where T : class 
 {
-    protected override void Table(string tableName)
+    public override void Table(string tableName)
     {
         if(tableName.Equals("Person", StringComparison.CurrentCultureIgnoreCase))
         {
