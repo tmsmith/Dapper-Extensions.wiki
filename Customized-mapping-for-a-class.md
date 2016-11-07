@@ -1,6 +1,5 @@
+Using the built in ClassMapper, you can customize the mapping for a specific entity. 
 ##Example
-Using the built in ClassMapper, you can customize the mapping for a specific entity. The following is an example
-
 ```C#
 public class MyModelMapper : ClassMapper<MyModel>
 {
