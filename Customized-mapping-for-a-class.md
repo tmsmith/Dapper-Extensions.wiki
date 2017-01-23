@@ -5,6 +5,10 @@ public class MyModelMapper : ClassMapper<MyModel>
 {
     public MyModelMapper()
     {
+
+        //use different table name
+        Table("table_name");
+
         //use a custom schema
         Schema("not_dbo_schema"); 
 
