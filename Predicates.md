@@ -5,6 +5,7 @@ public class Person
 {
     public int Id { get; set; }
     public string FirstName { get; set; }
+    public string PreferredName { get; set; }
     public string LastName { get; set; }
     public bool Active { get; set; }
     public DateTime DateCreated { get; set; }
@@ -31,6 +32,7 @@ _Generated SQL_
 SELECT 
    [Person].[Id]
  , [Person].[FirstName]
+ , [Person].[PreferredName]
  , [Person].[LastName]
  , [Person].[Active]
  , [Person].[DateCreated] 
@@ -67,6 +69,7 @@ _Generated SQL_
 SELECT 
    [Person].[Id]
  , [Person].[FirstName]
+ , [Person].[PreferredName]
  , [Person].[LastName]
  , [Person].[Active]
  , [Person].[DateCreated] 
@@ -108,6 +111,7 @@ _Generated SQL_
 SELECT 
    [Person].[Id]
  , [Person].[FirstName]
+ , [Person].[PreferredName]
  , [Person].[LastName]
  , [Person].[Active]
  , [Person].[DateCreated] 
@@ -117,10 +121,36 @@ WHERE
    OR (([Person].[Active] = @Active_2) AND ([Person].[FirstName] NOT LIKE @FirstName_3)))
 ```
 
-### PropertyPredicate
-TODO
+### Property Predicate
+Property Predicates allow you to compare two table values.
+
+In the example below, we are returning all Persons where the FirstName value is equal to the PreferredName value.
+
+```C#
+using (SqlConnection cn = new SqlConnection(_connectionString))
+{
+    cn.Open();
+    var predicate = Predicates.Property<Person, Person>(f => f.FirstName, Operator.Eq, p => p.PreferredName);
+    IEnumerable<Person> list = cn.GetList<Person>(predicate);
+    cn.Close();
+}
+```
+_Generated SQL_
+```SQL
+SELECT 
+   [Person].[Id]
+ , [Person].[FirstName]
+ , [Person].[PreferredName]
+ , [Person].[LastName]
+ , [Person].[Active]
+ , [Person].[DateCreated] 
+FROM [Person] 
+WHERE ([Person].[FirstName] = [Person].[PreferredName]) 
+```
 
 ### Exists Predicate
+TODO: Update this example to use the same model as the other examples.
+
 ```C#
 var subPred = Predicates.Field<User>(u => u.Email, Operator.Eq, "someone@somewhere.com");
 var existsPred = Predicates.Exists<User>(subPred);
