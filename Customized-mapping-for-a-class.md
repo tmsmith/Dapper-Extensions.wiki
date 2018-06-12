@@ -1,5 +1,5 @@
 Using the built in ClassMapper, you can customize the mapping for a specific entity. 
-##Example
+## Example
 ```C#
 public class MyModelMapper : ClassMapper<MyModel>
 {
@@ -26,7 +26,7 @@ public class MyModelMapper : ClassMapper<MyModel>
     }
 }
 ```
-##Scanning for Custom Mappers
+## Scanning for Custom Mappers
 By default Dapper-Extensions will scan the assembly containing it's assembly for any custom class mappings. 
 You can override this behaviour by passing it an assembly to scan.
 You can use SetMappingAssemblies to register a list of assemblies to scan:
