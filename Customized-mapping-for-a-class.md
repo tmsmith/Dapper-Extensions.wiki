@@ -33,3 +33,8 @@ You can use SetMappingAssemblies to register a list of assemblies to scan:
 ```C#
 DapperExtensions.SetMappingAssemblies(new[] { typeof(MyCustomClassMapper).Assembly });
 ```
+or 
+```C#
+DapperAsyncExtensions.SetMappingAssemblies(new[] { typeof(MyCustomClassMapper).Assembly });
+```
+if you are using async implementations. 
