@@ -1,7 +1,7 @@
 Using the built in ClassMapper, you can customize the mapping for a specific entity. 
 ## Example
 ```C#
-public class MyModelMapper : AutoClassMapper<MyModel>
+public class MyModelMapper : ClassMapper<MyModel>
 {
     public MyModelMapper()
     {
